@@ -23,8 +23,7 @@ const APP_SHELL = [
   './icon-192x192.png',
   './icon-384x384.png',
   './icon-512x512.png',
-  './icon-1024x1024.png',
-  './icon-rounded-768x768.png'
+  './icon-1024x1024.png'
 ];
 
 const SHELL_URL = new URL('./index.html', self.location).href;
