@@ -23,7 +23,8 @@ const APP_SHELL = [
   './icon-192x192.png',
   './icon-384x384.png',
   './icon-512x512.png',
-  './icon-1024x1024.png'
+  './icon-1024x1024.png',
+  './icon-rounded-384x384.png'
 ];
 
 const SHELL_URL = new URL('./index.html', self.location).href;
@@ -140,7 +141,9 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         const cached = await caches.match(SHELL_URL);
         if (cached) {
-          event.waitUntil(refreshShell(cached.clone()));
+          // Conditional (ETag / Last-Modified) check - normally a tiny 304 - instead of re-downloading the whole
+          // ~2.8 MB shell on every launch; shares one in-flight request with the page's own CHECK_UPDATE.
+          event.waitUntil(checkShellNow());
           return cached;
         }
         // Nothing cached yet (first install) — this request has to wait on the network.
