@@ -9134,9 +9134,15 @@ html [data-tile="glance"] #calccard-glance#calccard-glance .calc-body{padding-bo
 (function(){var raf=0;
 function fit(){raf=0;var a=document.querySelector('[data-tile="glance"]'),c=document.getElementById("calccard-glance"),t=document.getElementById("tab-special");if(!a||!c||!t)return;
 var rows=[].filter.call(c.querySelectorAll(".gl-sub-card"),function(r){return r.offsetHeight>0});if(!rows.length)return;
-var top=rows[0].getBoundingClientRect().top+window.pageYOffset,bottom=parseFloat(getComputedStyle(t).paddingBottom)||0;
-var h=Math.floor((document.documentElement.clientHeight-top-bottom)/rows.length*10)/10;h=Math.max(36,Math.min(48,h))+"px";
-if(c.style.getPropertyValue("--gl-row")!==h)c.style.setProperty("--gl-row",h)}
+var sub=c.querySelector(".special-cat-sub"),name=rows[0].querySelector(".gl-sub-header-txt>span:not(.gl-sub-emoji)");if(!sub||!name)return;
+var y=window.pageYOffset,n=rows.length,cap=parseFloat(getComputedStyle(name).fontSize)*0.72;
+/* 12 equal visible gaps: subtitle baseline > 11 card names > screen bottom */
+var base=sub.getBoundingClientRect().bottom+y-3,end=document.documentElement.clientHeight-(parseFloat(getComputedStyle(t).paddingBottom)||0);
+var gap=(end-base-n*cap)/(n+1),row=Math.max(36,Math.min(48,gap+cap));
+var mt=parseFloat(rows[0].style.marginTop)||0,natural=rows[0].getBoundingClientRect().top+y-mt;
+var shift=Math.round((base+(row-cap)/2-natural)*10)/10+"px",h=Math.floor(row*10)/10+"px";
+if(c.style.getPropertyValue("--gl-row")!==h)c.style.setProperty("--gl-row",h);
+if(rows[0].style.marginTop!==shift)rows[0].style.setProperty("margin-top",shift,"important")}
 function go(){raf||(raf=requestAnimationFrame(fit))}
 window.addEventListener("resize",go);window.addEventListener("load",go);
 if(window.ResizeObserver){var o=new ResizeObserver(go),e=document.querySelector("#calccard-glance>.calc-title");e&&o.observe(e);o.observe(document.body)}
