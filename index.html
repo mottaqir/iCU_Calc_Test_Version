@@ -9123,5 +9123,24 @@ window.addEventListener("resize",kill);document.addEventListener("keydown",funct
   },true);
 })();
 </script>
+<style id="gl-fit-css">
+html [data-tile="glance"] #tab-special#tab-special{padding-bottom:env(safe-area-inset-bottom,0px)!important}
+html [data-tile="glance"] #calccard-glance#calccard-glance .calc-body{padding-bottom:0!important;margin-bottom:0!important}
+[data-tile="glance"] #calccard-glance .gl-sub-card{margin:0!important}
+[data-tile="glance"] #calccard-glance .gl-sub-header{box-sizing:border-box;height:var(--gl-row,48px);padding-top:0!important;padding-bottom:0!important}
+</style>
+<script>
+/* At a Glance tile: equal row height so the whole list fits one screen (48px max, 36px min) */
+(function(){var raf=0;
+function fit(){raf=0;var a=document.querySelector('[data-tile="glance"]'),c=document.getElementById("calccard-glance"),t=document.getElementById("tab-special");if(!a||!c||!t)return;
+var rows=[].filter.call(c.querySelectorAll(".gl-sub-card"),function(r){return r.offsetHeight>0});if(!rows.length)return;
+var top=rows[0].getBoundingClientRect().top+window.pageYOffset,bottom=parseFloat(getComputedStyle(t).paddingBottom)||0;
+var h=Math.floor((document.documentElement.clientHeight-top-bottom)/rows.length*10)/10;h=Math.max(36,Math.min(48,h))+"px";
+if(c.style.getPropertyValue("--gl-row")!==h)c.style.setProperty("--gl-row",h)}
+function go(){raf||(raf=requestAnimationFrame(fit))}
+window.addEventListener("resize",go);window.addEventListener("load",go);
+if(window.ResizeObserver){var o=new ResizeObserver(go),e=document.querySelector("#calccard-glance>.calc-title");e&&o.observe(e);o.observe(document.body)}
+new MutationObserver(go).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["data-tile"]});go()})();
+</script>
 </body>
 </html>
