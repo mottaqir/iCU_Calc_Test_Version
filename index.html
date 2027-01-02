@@ -100,6 +100,8 @@ html .hero-pop.is-menu .mwt{margin-top:0!important}.screen .hero-pop,.screen .he
 #oldApp[data-tile="sp"] #calccard-syringe{margin-bottom:4px!important}
 /* Home (light theme): the bottom-row tile glow fades all the way to the last screen edge (no cut line). */
 html[data-theme=light] .tab-card.tc-lastrow::after{left:4%;right:4%;height:var(--tc-glow-h,calc(var(--sab,env(safe-area-inset-bottom,0px)) + var(--G) + 2px));background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--g,var(--c)) 36%,transparent) 14%,color-mix(in srgb,var(--g,var(--c)) 22%,transparent) 42%,color-mix(in srgb,var(--g,var(--c)) 8%,transparent) 72%,transparent 100%);opacity:.55;filter:blur(8px)}
+html[data-theme=light] .screen{background-image:none!important}
+html[data-theme=light] .tab-card.tc-lastrow::after{display:none!important}
 /* Light theme: no shade behind the status bar or the navigation bar; the mural shows through. */
 /* Bolus dose value: fixed font size for every value (never shrinks with long numbers). */
 #oldApp .bolus-header [id^="bc-head-"]{font-size:13px!important;white-space:nowrap;flex-shrink:0}
